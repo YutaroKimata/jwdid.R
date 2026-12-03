@@ -27,10 +27,9 @@ fit <- jwdid(
 )
 ```
 
-This estimates the effects of regional trade agreements on bilateral trade in
-the `gravity` panel, using dyads that never adopt an agreement as
-controls, with dyad, exporter-year and importer-year fixed effects.
-
+This estimates the effects of regional trade agreements on bilateral 
+trade in the simulated gravity panel, using never-treated dyads as 
+controls and including dyad, exporter-year, and importer-year fixed effects.
 ## Aggregated effects
 
 ```r
