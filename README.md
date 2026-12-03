@@ -25,17 +25,18 @@ fit <- jwdid(
   never = TRUE,
   data = gravity
 )
-fit
 ```
 
 This estimates the effects of regional trade agreements on bilateral trade in
-the simulated `gravity` panel, using dyads that never adopt an agreement as
+the `gravity` panel, using dyads that never adopt an agreement as
 controls, with dyad, exporter-year and importer-year fixed effects.
 
 ## Aggregated effects
 
 ```r
-estat(fit, "simple")
+att <- estat(fit, "simple")
+print(att)
+
 es <- estat(fit, "event")
 plot(es)
 ```
