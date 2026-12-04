@@ -27,9 +27,11 @@ fit <- jwdid(
 )
 ```
 
-This estimates the effects of regional trade agreements on bilateral
-trade in the simulated `gravity` panel, using never-treated dyads as
-controls and including dyad, exporter-year, and importer-year fixed effects.
+`jwdid()` estimates staggered difference-in-differences models by PPML,
+allowing treatment effects to differ across cohorts and periods. The
+example uses the simulated `gravity` panel, with never-treated country
+pairs as controls and country-pair, exporter-year, and importer-year fixed
+effects.
 
 ## Aggregated effects
 
@@ -43,7 +45,8 @@ plot(es)
 
 `estat()` averages effects over treated observations overall, by cohort,
 period, event time or cohort-period, on the log scale, with clustered
-delta-method standard errors.
+delta-method standard errors. The example reports the overall average
+treatment effect and plots the event study.
 
 See `?jwdid` and `?estat` for additional options.
 

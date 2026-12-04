@@ -10,7 +10,7 @@ A data frame with 2880 rows and 8 variables:
 \item{exporter, importer}{Country identifiers, from 1 to 16.}
 \item{year}{Year, from 2000 to 2011.}
 \item{first_year}{First agreement year: 2003, 2006 or 2009; zero for
-never-treated dyads.}
+never-treated country pairs.}
 \item{rta}{One if an agreement is in effect.}
 \item{trade}{Simulated nonnegative trade flow.}
 \item{tau}{True agreement effect on the log conditional mean.}

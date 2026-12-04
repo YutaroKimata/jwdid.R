@@ -7,7 +7,8 @@ Description: An unofficial R implementation of the PPML path of the Stata
     Poisson pseudo-maximum likelihood with fixed effects through 'fixest'.
     Implements treatment-cell construction and average treatment effect
     aggregation following the Stata command 'jwdid', including gravity
-    specifications with dyad and exporter-time and importer-time fixed effects.
+    specifications with country-pair and exporter-time and importer-time fixed
+    effects.
     Provides clustered delta-method inference and event-study plots.
 License: MIT + file LICENSE
 Encoding: UTF-8
