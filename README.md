@@ -3,8 +3,9 @@
 Staggered difference-in-differences for gravity models of trade. The
 package estimates the extended two-way fixed effects model of Wooldridge
 (2023) by Poisson pseudo-maximum likelihood, which lets treatment effects
-differ across cohorts and periods, with the country-pair, exporter-time
-and importer-time fixed effects of structural gravity.
+differ across cohorts and periods. Specifications can include the
+country-pair, exporter-time and importer-time fixed effects of structural
+gravity.
 
 It is an independent R implementation of the PPML path of Stata's
 [jwdid](https://github.com/friosavila/stpackages/tree/738defceb5413face7051754b259c82798c67e52/jwdid),
