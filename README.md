@@ -1,20 +1,29 @@
-# jwdid-R
+# jwdid.R
 
-An unofficial R implementation of Stata's
+Difference-in-differences with staggered treatment adoption for
+nonnegative outcomes such as trade flows and counts. `jwdid()` estimates
+Wooldridge's extended two-way fixed effects model by Poisson
+pseudo-maximum likelihood, so treatment effects can differ across cohorts
+and periods, and `estat()` averages them into overall, cohort, calendar
+and event-study effects.
+
+The package is an independent R implementation of the PPML path of
+Stata's
 [jwdid](https://github.com/friosavila/stpackages/tree/738defceb5413face7051754b259c82798c67e52/jwdid),
-estimated with [fixest](https://lrberge.github.io/fixest/).
+estimated with [fixest](https://lrberge.github.io/fixest/), and its tests
+compare the estimates and standard errors with Stata's.
 
 ## Install
 
 ```r
 install.packages("remotes")
-remotes::install_github("YutaroKimata/jwdid-R")
+remotes::install_github("YutaroKimata/jwdid.R")
 ```
 
 ## Gravity example
 
 ```r
-library(jwdid.r)
+library(jwdid)
 
 fit <- jwdid(
   yvar = trade,

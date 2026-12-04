@@ -1,4 +1,4 @@
 library(testthat)
-library(jwdid.r)
+library(jwdid)
 
-test_check("jwdid.r")
+test_check("jwdid")
