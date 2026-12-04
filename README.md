@@ -1,14 +1,12 @@
 # jwdid.R
 
-Difference-in-differences with staggered treatment adoption for
-nonnegative outcomes such as trade flows and counts. `jwdid()` estimates
-Wooldridge's extended two-way fixed effects model by Poisson
-pseudo-maximum likelihood, so treatment effects can differ across cohorts
-and periods, and `estat()` averages them into overall, cohort, calendar
-and event-study effects.
+Staggered difference-in-differences for gravity models of trade. The
+package estimates the extended two-way fixed effects model of Wooldridge
+(2023) by Poisson pseudo-maximum likelihood, which lets treatment effects
+differ across cohorts and periods, with the country-pair, exporter-time
+and importer-time fixed effects of structural gravity.
 
-The package is an independent R implementation of the PPML path of
-Stata's
+It is an independent R implementation of the PPML path of Stata's
 [jwdid](https://github.com/friosavila/stpackages/tree/738defceb5413face7051754b259c82798c67e52/jwdid),
 estimated with [fixest](https://lrberge.github.io/fixest/), and its tests
 compare the estimates and standard errors with Stata's.
@@ -36,9 +34,8 @@ fit <- jwdid(
 )
 ```
 
-`jwdid()` estimates staggered difference-in-differences models by PPML,
-allowing treatment effects to differ across cohorts and periods. The
-example uses the simulated `gravity` panel, with never-treated country
+`jwdid()` fits the model with one coefficient for each cohort-period cell.
+The example uses the simulated `gravity` panel, with never-treated country
 pairs as controls and country-pair, exporter-year, and importer-year fixed
 effects.
 
@@ -58,5 +55,11 @@ delta-method standard errors. The example reports the overall average
 treatment effect and plots the event study.
 
 See `?jwdid` and `?estat` for additional options.
+
+## Reference
+
+Wooldridge, J. M. (2023). Simple approaches to nonlinear
+difference-in-differences with panel data. *The Econometrics Journal*,
+26(3), C31–C66. <https://doi.org/10.1093/ectj/utad016>
 
 [MIT license](LICENSE.md).
