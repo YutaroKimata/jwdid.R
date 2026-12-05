@@ -1,11 +1,18 @@
+## Resubmission
+
+This is a resubmission. In this version I have:
+
+* Put the software name 'Stata' in single quotes in the Description field.
+  The Title contains no software names.
+
 ## R CMD check results
 
 0 errors | 0 warnings | 1 note
 
 * This is a new release.
 * Possibly misspelled words in DESCRIPTION: 'PPML' is the abbreviation of
-  Poisson pseudo-maximum likelihood, 'Stata' is the statistical software, and
-  'Wooldridge' is the author of the cited method. All are spelled correctly.
+  Poisson pseudo-maximum likelihood, and 'Wooldridge' is the author of the
+  cited method. Both are spelled correctly.
 
 ## Test environments
 

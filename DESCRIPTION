@@ -8,7 +8,7 @@ Description: Estimates staggered difference-in-differences for gravity
     pseudo-maximum likelihood (PPML). Treatment effects can differ across
     cohorts and periods, and specifications can include the country-pair,
     exporter-time and importer-time fixed effects of structural gravity.
-    An independent R implementation of the PPML estimator of the Stata
+    An independent R implementation of the PPML estimator of the 'Stata'
     command 'jwdid', built on 'fixest'. Provides aggregation of average
     treatment effects, clustered delta-method inference and event-study
     plots.
