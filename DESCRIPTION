@@ -1,7 +1,7 @@
 Package: jwdid
 Title: Extended Two-Way Fixed Effects Difference-in-Differences with PPML
 Version: 0.1.0
-Authors@R: person("Yutaro", "Kimata", role = c("aut", "cre"), email = "mocaboo1@gmail.com")
+Authors@R: person("Yutaro", "Kimata", role = c("aut", "cre"), email = "kimata.yutaro@gmail.com")
 Description: An independent R implementation of the PPML path of the Stata
     command 'jwdid'. Estimates the extended two-way fixed effects
     difference-in-differences model of Wooldridge (2023)
