@@ -7,7 +7,7 @@ differ across cohorts and periods. Specifications can include the
 country-pair, exporter-time and importer-time fixed effects of structural
 gravity.
 
-It is an independent R implementation of the PPML path of Stata's
+It is an independent R implementation of the PPML estimator of Stata's
 [jwdid](https://github.com/friosavila/stpackages/tree/738defceb5413face7051754b259c82798c67e52/jwdid),
 estimated with [fixest](https://lrberge.github.io/fixest/), and its tests
 compare the estimates and standard errors with Stata's.
