@@ -3,14 +3,19 @@ Title: Extended Two-Way Fixed Effects Difference-in-Differences with PPML
 Version: 0.1.0
 Authors@R: person("Yutaro", "Kimata", role = c("aut", "cre"), email = "mocaboo1@gmail.com")
 Description: An independent R implementation of the PPML path of the Stata
-    command 'jwdid'. Estimates staggered difference-in-differences models using
-    Poisson pseudo-maximum likelihood with fixed effects through 'fixest'.
+    command 'jwdid'. Estimates the extended two-way fixed effects
+    difference-in-differences model of Wooldridge (2023)
+    <doi:10.1093/ectj/utad016> for staggered adoption, using Poisson
+    pseudo-maximum likelihood with fixed effects through 'fixest'.
     Implements treatment-cell construction and average treatment effect
     aggregation following the Stata command 'jwdid', including gravity
     specifications with country-pair and exporter-time and importer-time fixed
     effects.
     Provides clustered delta-method inference and event-study plots.
 License: MIT + file LICENSE
+URL: https://github.com/YutaroKimata/jwdid.R,
+    https://yutarokimata.r-universe.dev/jwdid
+BugReports: https://github.com/YutaroKimata/jwdid.R/issues
 Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports:
