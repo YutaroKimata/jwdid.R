@@ -15,7 +15,13 @@ compare the estimates and standard errors with Stata's.
 ## Install
 
 ```r
-install.packages("remotes")
+install.packages("jwdid", repos = c("https://yutarokimata.r-universe.dev", "https://cloud.r-project.org"))
+```
+
+Development version from GitHub:
+
+```r
+# install.packages("remotes")
 remotes::install_github("YutaroKimata/jwdid.R")
 ```
 
