@@ -21,26 +21,36 @@ jw_separation <- function(d, design) {
 relu_separation <- function(d, design, groups) {
   boundary <- d$.jw_y == 0
   # Cells stay regressors: absorbing them as fixed effects stalls the projection.
-  x <- suppressWarnings(as.matrix(jw_design_matrix(d, design$columns, design)))
+  x <- jw_design_matrix(d, design$columns, design)
   relu_iterate(boundary, projection(x, groups, boundary))
 }
 
 # Least-squares residual of `u` on the fixed effects and regressors, with the
 # fit held at `u` where y > 0 by feeding the violation back into the target.
-projection <- function(x, groups, boundary, weight = 100, maxiter = 1000L) {
-  for (j in seq_len(ncol(x))) {
-    scale <- sqrt(sum(x[, j]^2))
-    if (scale > 0) x[, j] <- x[, j] / scale
-  }
+# Regressors enter through G = X'W M X (M: demeaning), so no dense n x K matrix is
+# formed; directions of G below 1e-9 of its largest eigenvalue are dropped.
+projection <- function(x, groups, boundary, weight = 100, maxiter = 1000L, by = 32L) {
   w <- ifelse(boundary, 1, weight)
-  root <- sqrt(w)
   absorb <- function(v) {
     fixest::demean(v, f = groups, weights = w, tol = 1e-12, iter = 10000L, as.matrix = TRUE, notes = FALSE)
   }
-  basis <- if (ncol(x)) qr(absorb(x) * root, tol = 1e-10)
+  k <- ncol(x)
+  if (k) {
+    scale <- sqrt(Matrix::colSums(x^2))
+    xs <- x %*% Matrix::Diagonal(x = ifelse(scale > 0, 1 / scale, 1))
+    G <- matrix(0, k, k)
+    for (b in split(seq_len(k), ceiling(seq_len(k) / by))) {
+      G[, b] <- as.matrix(Matrix::crossprod(xs, w * absorb(as.matrix(xs[, b, drop = FALSE]))))
+    }
+    eg <- eigen((G + t(G)) / 2, symmetric = TRUE)
+    keep <- eg$values > 1e-9 * max(eg$values)
+    inverse <- eg$vectors[, keep, drop = FALSE] %*% (t(eg$vectors[, keep, drop = FALSE]) / eg$values[keep])
+  }
   residual <- function(target) {
     r <- drop(absorb(matrix(target)))
-    if (is.null(basis)) r else qr.resid(basis, r * root) / root
+    if (!k) return(r)
+    b <- inverse %*% as.vector(Matrix::crossprod(xs, w * r))
+    r - drop(absorb(as.matrix(xs %*% b)))
   }
   function(u, tol) {
     target <- u
