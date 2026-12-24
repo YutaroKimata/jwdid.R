@@ -13,7 +13,8 @@ Description: Estimates staggered difference-in-differences for gravity
     treatment effects, clustered delta-method inference and event-study
     plots.
 License: MIT + file LICENSE
-URL: https://github.com/YutaroKimata/jwdid.R,
+URL: https://yutarokimata.github.io/jwdid.R/,
+    https://github.com/YutaroKimata/jwdid.R,
     https://yutarokimata.r-universe.dev/jwdid
 BugReports: https://github.com/YutaroKimata/jwdid.R/issues
 Encoding: UTF-8
