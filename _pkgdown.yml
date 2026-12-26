@@ -1,3 +1,5 @@
 url: https://yutarokimata.github.io/jwdid.R/
 template:
   bootstrap: 5
+home:
+  title: Staggered DiD for Gravity Models via PPML in R
